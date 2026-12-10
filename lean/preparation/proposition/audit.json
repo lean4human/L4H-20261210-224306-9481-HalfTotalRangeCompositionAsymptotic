@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A positive total forces at least one part. The empty composition is available at total zero, where the extremum condition excludes it.",
+      "clause": "ordered-compositions",
+      "conclusion": "This clause specifies the ambient family for the count. The range subtype selects which members of that family contribute.",
+      "definitions": "The index of the Mathlib composition fixes the list sum at twice the natural index, and the structure records positivity of every block.",
+      "dependencies": "Mathlib defines composition by its blocks, block positivity and the block sum. These data encode the finite ordered list in the manuscript.",
+      "hypotheses": "The allowed parts are positive integers and their sum is fixed. The definition ranges over all list lengths compatible with that sum.",
+      "nonvacuity": "For every positive index the one-part list consisting of twice the index is a composition of the required total, so the ambient family is inhabited.",
+      "quantifiers": "For each positive integer index, composition objects range over every finite ordered list of parts with the specified total.",
+      "scope_and_credit": "The ambient family comes from the sequence name in Alois P. Heinz’s OEIS A323111 entry. The examples with reordered parts confirm its intended order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source starts at one. Its first count is zero, and at index two both orders of the parts one and three satisfy the exact range condition.",
+      "clause": "range-count",
+      "conclusion": "The resulting integer count agrees with the sequence defined in the source at every positive index and supplies its numerator in the limiting ratio.",
+      "definitions": "Finite natural cardinality counts the subtype of compositions whose attained extrema have difference equal to the index, with one object per ordered list.",
+      "dependencies": "The finite composition type and its subtype support natural cardinality. The predicate uses list membership, order on the naturals and natural subtraction.",
+      "hypotheses": "Each selected list has total twice the index and a maximum and minimum bounding every block. The bound order makes natural subtraction the usual difference.",
+      "nonvacuity": "At every index at least two, a part equal to the index plus one followed by enough ones to reach twice the index gives an admissible composition.",
+      "quantifiers": "The function assigns one count to every natural index. On the positive indices it counts every composition satisfying the existential range condition.",
+      "scope_and_credit": "The count follows the sequence definition credited to Alois P. Heinz. The identity in the first formula entry cites a coordinate of another sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty block list has no witnesses, and a singleton has equal extrema and hence range zero. A positive index requires a positive range.",
+      "clause": "attained-extrema",
+      "conclusion": "The difference of the witnessed maximum and minimum equals the index. Each qualifying ordered list contributes one to the count.",
+      "definitions": "Membership of both witnesses together with the universal bounds forces them to be the smallest and largest block values of the list.",
+      "dependencies": "The Lean clause uses membership and bounds directly on the composition blocks, with the extremum equality inside the same predicate.",
+      "hypotheses": "The extrema are actual positive blocks of a list with the prescribed sum. Their order follows by applying a universal bound to either witness.",
+      "nonvacuity": "At index two the list with blocks one and three has the required witnesses and all blocks lie between them, as in the original example.",
+      "quantifiers": "For a counted composition there exist a minimum and maximum among its blocks, and every block must lie between those two witnesses.",
+      "scope_and_credit": "Actual extrema are implicit in the original sequence name and examples. The fixed Blueprint records them explicitly in Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the real division has a totalized value. The eventual range of indices is unaffected, so the positive-index limit agrees with the source.",
+      "clause": "asymptotic-limit",
+      "conclusion": "The target positively asserts convergence of the normalized ratio to one. This is equivalent to the given asymptotic, including its coefficient and exponent.",
+      "definitions": "The ratio casts the count and index to the reals. Multiplying the count by eight and dividing by the index times the power of two divides it by the proposed leading term.",
+      "dependencies": "Real powers with natural exponents and convergence along the atTop filter express the usual sequence limit. The fixed upstream theorem has the identical limit.",
+      "hypotheses": "The normalization is positive at all positive indices. The eventual natural-number filter covers the full unbounded index domain of the OEIS conjecture.",
+      "nonvacuity": "The natural indices are unbounded, and for every sufficiently large index the defining denominator is strictly positive with a finite numerator.",
+      "quantifiers": "Convergence means that for every positive real tolerance the ratio stays within that tolerance of one at every sufficiently large natural index.",
+      "scope_and_credit": "Václav Kotěšovec proposed this asymptotic in the second formula entry on 7 January 2019. Trureturing’s Theorem 1.2 proves precisely this claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "17a71ce8112c4ec76e161e6a65b5fbe0b8f1598bdda27814349ebd22f08ce9cc",
+  "repository": "lean4human/L4H-20261210-224306-9481-HalfTotalRangeCompositionAsymptotic",
+  "reviewer_operation": "site-review-Q0y8uYVEYr13EzIl-W-KWeZKlKc7KwuqoSIfvqlDnFU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review checked the entire revision 14 record, the bilingual displayed publication content and the frozen statement and assumptions. The sequence name and starting offset determine the ordered count and its positive index domain. The second formula entry is the sole conjecture. At index two the source examples confirm that the ordered lists count separately. The first formula entry and the cross-references identify associated sequences. The frozen extrema predicate gives the original range exactly, and the real ratio is the original asymptotic divided through by its positive leading term. The fixed Blueprint and Lean declaration establish the full positive claim and identify the corresponding earlier formal proof.",
+  "source_digest": "5da9cd54dbdd47964ee63821af36af5481a7b734c3078dd4b22b28e138f6bdf7",
+  "target_id": "proposition"
+}
