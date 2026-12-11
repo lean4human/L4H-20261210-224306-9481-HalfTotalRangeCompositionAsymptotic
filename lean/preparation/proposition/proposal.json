@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "An ordered composition of $2n$ is a finite list of positive integers with sum $2n$.",
+      "id": "ordered-compositions",
+      "lean_fragment": "Composition (2 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ be the number of ordered compositions of $2n$ whose largest and smallest parts differ by exactly $n$.",
+      "id": "range-count",
+      "lean_fragment": "  let a : ℕ → ℕ := fun n =>\n    Nat.card {c : Composition (2 * n) //\n      ∃ m M, m ∈ c.blocks ∧ M ∈ c.blocks ∧ M - m = n ∧\n        ∀ p ∈ c.blocks, m ≤ p ∧ p ≤ M}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The largest and smallest parts are both attained in the list.",
+      "id": "attained-extrema",
+      "lean_fragment": "∃ m M, m ∈ c.blocks ∧ M ∈ c.blocks ∧ M - m = n ∧\n        ∀ p ∈ c.blocks, m ≤ p ∧ p ≤ M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Kotěšovec’s conjecture\n\n$$a(n)\\sim n\\,2^{n-3}\\qquad(n\\to\\infty).$$\n\nEquivalently, prove that\n\n$$\\lim_{n\\to\\infty}\\frac{8a(n)}{n\\,2^n}=1.$$",
+      "id": "asymptotic-limit",
+      "lean_fragment": "Tendsto (fun n : ℕ => 8 * (a n : ℝ) / ((n : ℝ) * 2 ^ n)) atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6359715b1c9a11b95eaae2840a9c7b1ad3a96138",
+  "reading": {
+    "en": {
+      "contribution": "The target counts ordered lists of positive integer parts with the prescribed total and attained range. It states that eight times this count divided by the product of the index and two raised to that index tends to one.",
+      "credit": "Alois P. Heinz created the OEIS sequence entry in January 2019. Václav Kotěšovec proposed its asymptotic on 7 January 2019. Trureturing later formalized a proof, recorded as Theorem 1.2 in Compositions with half-total range.",
+      "motivation": "The sequence measures how many ordered compositions have a range equal to half their total. The conjecture identifies the leading growth of this count as the total increases.",
+      "statement": "For each integer $n\\ge 1$, let $a(n)$ be the number of ordered compositions of $2n$ whose largest and smallest parts differ by exactly $n$. Prove Kotěšovec’s conjecture\n\n$$a(n)\\sim n\\,2^{n-3}\\qquad(n\\to\\infty).$$\n\nEquivalently, prove that\n\n$$\\lim_{n\\to\\infty}\\frac{8a(n)}{n\\,2^n}=1.$$",
+      "title": "Asymptotic count of compositions with half-total range"
+    },
+    "zh": {
+      "contribution": "形式化目标统计总和与极差符合条件的正整数有序列表，且要求两个极值实际出现。把计数乘以八，再除以下标与二的下标次幂的乘积，所得比值趋于一。",
+      "credit": "Alois P. Heinz 于 2019 年 1 月创建该 OEIS 数列条目。Václav Kotěšovec 于同年 1 月 7 日提出渐近猜想。Trureturing 随后给出形式化证明，登记在《极差等于总和一半的有序分拆》的定理 1.2。",
+      "motivation": "这个数列统计极差恰为总和一半的有序分拆。猜想刻画总和增大时这类分拆数的主阶增长。",
+      "statement": "对每个整数 $n\\ge 1$，记 $a(n)$ 为 $2n$ 的有序分拆中最大部分与最小部分之差恰为 $n$ 的分拆数。证明 Kotěšovec 的猜想\n\n$$a(n)\\sim n\\,2^{n-3}\\qquad(n\\to\\infty).$$\n\n等价地，证明\n\n$$\\lim_{n\\to\\infty}\\frac{8a(n)}{n\\,2^n}=1.$$",
+      "title": "极差等于总和一半的有序分拆的渐近计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224306-9481-HalfTotalRangeCompositionAsymptotic",
+  "review_scope": {
+    "boundary_cases": "At index zero the only possible list is empty and the extremum witnesses cannot exist. The source starts at one, and altering the value of a sequence at index zero preserves its limit along the natural numbers.",
+    "correspondence": {
+      "conclusion": "The real ratio of eight times the count to the index times two to the index tends to one. This is the stated asymptotic with leading coefficient one eighth.",
+      "correspondence": "The blocks retain order, membership and bounds give actual extrema, and finite cardinality gives the count. The normalized limit follows the same direction as the source conjecture.",
+      "definitions": "Mathlib compositions are finite ordered lists of positive natural parts with prescribed sum. The subtype selects lists whose attained maximum exceeds their attained minimum by exactly the index.",
+      "hypotheses": "The sequence starts at index one. The limit is taken along the natural numbers tending to infinity, where the real denominator is eventually positive.",
+      "reviewer": "site-review-Q0y8uYVEYr13EzIl-W-KWeZKlKc7KwuqoSIfvqlDnFU",
+      "scope": "The target covers the full conjecture in the second formula entry. The first formula entry identifies a related array entry, and the cross-reference to partitions identifies the unordered analogue.",
+      "source_statement": "OEIS A323111 revision 14 defines the count in its sequence name and states the asymptotic conjecture in its second formula entry dated 7 January 2019."
+    },
+    "dependencies": "The target uses Mathlib composition, finite cardinality and real filter convergence. The separate proof citation is Trureturing Blueprint Definition 1.1 and Theorem 1.2 at the registered revision.",
+    "domains": "The index and composition parts are natural numbers, the parts are positive, and the count takes values in the naturals. Division and convergence take place in the reals.",
+    "nonvacuity": "At index two the ordered lists with parts one and three in either order give two qualifying compositions, as in the source. Positive indices form an unbounded tail with positive real denominators.",
+    "preparer": "site-publication-6359715b1c9a11b95eaae2840a9c7b1ad3a96138",
+    "reviewer": "site-review-Q0y8uYVEYr13EzIl-W-KWeZKlKc7KwuqoSIfvqlDnFU",
+    "source_sha256": "5da9cd54dbdd47964ee63821af36af5481a7b734c3078dd4b22b28e138f6bdf7",
+    "target_digest": "607238752f859f4034dcf03674c4eaad39dfcaf5992398d407bdd4bea17645db"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Václav Kotěšovec"
+    ],
+    "locator": "OEIS A323111, revision 14, sequence definition and second formula entry, dated 7 January 2019.",
+    "path": "README.md",
+    "prior_credit": "Alois P. Heinz created the sequence entry. Václav Kotěšovec proposed the asymptotic. Trureturing proves it in the theorem on convergence of the normalized count.",
+    "revision": "6359715b1c9a11b95eaae2840a9c7b1ad3a96138",
+    "sha256": "5da9cd54dbdd47964ee63821af36af5481a7b734c3078dd4b22b28e138f6bdf7"
+  },
+  "source_digest": "5da9cd54dbdd47964ee63821af36af5481a7b734c3078dd4b22b28e138f6bdf7",
+  "sources": {
+    "README.md": {
+      "sha256": "5da9cd54dbdd47964ee63821af36af5481a7b734c3078dd4b22b28e138f6bdf7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Composition\nimport Mathlib.SetTheory.Cardinal.Finite\nimport Mathlib.Analysis.SpecificLimits.Normed\n\nopen Filter Topology\n\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℕ := fun n =>\n    Nat.card {c : Composition (2 * n) //\n      ∃ m M, m ∈ c.blocks ∧ M ∈ c.blocks ∧ M - m = n ∧\n        ∀ p ∈ c.blocks, m ≤ p ∧ p ≤ M}\n  Tendsto (fun n : ℕ => 8 * (a n : ℝ) / ((n : ℝ) * 2 ^ n)) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "607238752f859f4034dcf03674c4eaad39dfcaf5992398d407bdd4bea17645db"
+  },
+  "target_id": "proposition"
+}

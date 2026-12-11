@@ -24,6 +24,30 @@
           "value": "该猜想给出极差等于总和一半的有序分拆的主阶计数。将唯一的最大部分降低后，标记所得的最小部分，可把该计数与总和减半的有序分拆联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the only possible list is empty and the extremum witnesses cannot exist. The source starts at one, and altering the value of a sequence at index zero preserves its limit along the natural numbers.",
+        "correspondence": {
+          "conclusion": "The real ratio of eight times the count to the index times two to the index tends to one. This is the stated asymptotic with leading coefficient one eighth.",
+          "correspondence": "The blocks retain order, membership and bounds give actual extrema, and finite cardinality gives the count. The normalized limit follows the same direction as the source conjecture.",
+          "definitions": "Mathlib compositions are finite ordered lists of positive natural parts with prescribed sum. The subtype selects lists whose attained maximum exceeds their attained minimum by exactly the index.",
+          "hypotheses": "The sequence starts at index one. The limit is taken along the natural numbers tending to infinity, where the real denominator is eventually positive.",
+          "reviewer": "site-review-Q0y8uYVEYr13EzIl-W-KWeZKlKc7KwuqoSIfvqlDnFU",
+          "scope": "The target covers the full conjecture in the second formula entry. The first formula entry identifies a related array entry, and the cross-reference to partitions identifies the unordered analogue.",
+          "source_statement": "OEIS A323111 revision 14 defines the count in its sequence name and states the asymptotic conjecture in its second formula entry dated 7 January 2019."
+        },
+        "dependencies": "The target uses Mathlib composition, finite cardinality and real filter convergence. The separate proof citation is Trureturing Blueprint Definition 1.1 and Theorem 1.2 at the registered revision.",
+        "domains": "The index and composition parts are natural numbers, the parts are positive, and the count takes values in the naturals. Division and convergence take place in the reals.",
+        "evidence": {
+          "audit_sha256": "17fb4c3b5d39d6580b8673edd7c75874ba40184a60b3b541d231edc6d38cdaa8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "17a71ce8112c4ec76e161e6a65b5fbe0b8f1598bdda27814349ebd22f08ce9cc"
+        },
+        "nonvacuity": "At index two the ordered lists with parts one and three in either order give two qualifying compositions, as in the source. Positive indices form an unbounded tail with positive real denominators.",
+        "preparer": "site-publication-6359715b1c9a11b95eaae2840a9c7b1ad3a96138",
+        "reviewer": "site-review-Q0y8uYVEYr13EzIl-W-KWeZKlKc7KwuqoSIfvqlDnFU",
+        "source_sha256": "5da9cd54dbdd47964ee63821af36af5481a7b734c3078dd4b22b28e138f6bdf7",
+        "target_digest": "607238752f859f4034dcf03674c4eaad39dfcaf5992398d407bdd4bea17645db"
+      },
       "source": {
         "authors": [
           "Václav Kotěšovec"
@@ -34,7 +58,7 @@
         "revision": "6359715b1c9a11b95eaae2840a9c7b1ad3a96138",
         "sha256": "5da9cd54dbdd47964ee63821af36af5481a7b734c3078dd4b22b28e138f6bdf7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "607238752f859f4034dcf03674c4eaad39dfcaf5992398d407bdd4bea17645db"
     }
   }
